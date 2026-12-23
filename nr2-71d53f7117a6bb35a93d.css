@@ -433,7 +433,7 @@ dialog p {
     width: 100%;
     height: max(0px, calc(50cqh - 50% + 1px));
     pointer-events: none;
-    background-image: url(lop-phong/nha-tuyet-ben-ngoai.webp);
+    background-image: url(lop-phong/nha-tuyet-ben-ngoai-doc.webp);
     background-repeat: no-repeat;
     background-size: 100% 1200%;
     transform: scaleY(-1)
@@ -2438,7 +2438,7 @@ body:has(#cassette[open]) :is(#room header, #room footer, #beacons, .desk-casset
     position: absolute;
     inset-inline: 0;
     pointer-events: none;
-    background: url(lop-phong/gac-mai-san-go.webp) center top no-repeat
+    background: url(lop-phong/gac-mai-noel-doc.webp) center top no-repeat
 }
 
 .room.portrait #architecture:before {

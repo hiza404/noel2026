@@ -230,35 +230,6 @@
     opacity: 0 !important;
     visibility: hidden !important;
   }
-  /* Fallback cho màn hình dọc/hẹp khi thiếu bộ ảnh *-doc.webp */
-  @media (max-width: 779px) and (min-height: 541px), (max-aspect-ratio: 999/1000) {
-    .entry-composition {
-      width: max(100cqw, 120cqh) !important;
-      aspect-ratio: 1672 / 941 !important;
-      top: 50% !important;
-    }
-    .entry-portal {
-      --door-x: 45.633971%;
-      --door-y: 52.284803%;
-      --door-w: 8.911483%;
-      --door-h: 28.69288%;
-      --hinge: 3%;
-    }
-    .entry-guide {
-      left: 39%;
-      top: 86%;
-    }
-    .entry-portal:before,
-    .entry-portal:after {
-      background-image: url("lop-phong/nha-tuyet-ben-ngoai.webp");
-      background-size: 100% 100%;
-    }
-    .room.portrait #architecture:before,
-    .room.portrait #architecture picture:after,
-    .room.portrait #architecture:after {
-      background-image: url("lop-phong/gac-mai-san-go.webp");
-    }
-  }
 </style>
 </head>
 <body>
@@ -274,14 +245,16 @@
                 <button class="door-frame" id="door-handle" type="button" aria-label="Đẩy cánh cửa đỏ để vào nhà">
         <span class="door-leaf">
           <picture aria-hidden="true">
-            <img src="lop-phong/nha-tuyet-canh-cua.webp" alt="" fetchpriority="high">
+            <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="lop-phong/nha-tuyet-canh-cua.webp">
+            <img src="lop-phong/nha-tuyet-canh-cua-doc.webp" alt="" fetchpriority="high">
           </picture>
           <i class="door-contact" aria-hidden="true"></i>
           <i class="door-contact" aria-hidden="true"></i>
         </span>
       </button>
                 <picture aria-hidden="true">
-                    <img class="entry-art" src="lop-phong/nha-tuyet-ben-ngoai.webp" alt="" fetchpriority="high">
+                    <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="lop-phong/nha-tuyet-ben-ngoai.webp">
+                    <img class="entry-art" src="lop-phong/nha-tuyet-ben-ngoai-doc.webp" alt="" fetchpriority="high">
                 </picture>
                 <div class="threshold-glow" aria-hidden="true"></div>
             </div>
@@ -304,7 +277,7 @@
                 <div id="room-stage">
                     <div id="architecture">
                         <picture>
-                            <source id="portrait-room" media="(orientation:portrait) and (max-width:649px)" srcset="lop-phong/gac-mai-san-go.webp">
+                            <source id="portrait-room" media="(orientation:portrait) and (max-width:649px)" srcset="lop-phong/gac-mai-noel-doc.webp">
                             <img class="room-plane" src="lop-phong/gac-mai-san-go.webp" width="1586" height="992" alt="" fetchpriority="high">
                         </picture>
                         <canvas id="hearth" width="260" height="360" aria-hidden="true"></canvas>
