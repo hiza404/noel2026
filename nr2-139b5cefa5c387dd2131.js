@@ -661,7 +661,7 @@ function createNoelEditDraft(e, s, h, a, r, w) {
             windowPhotos: Array.isArray(nh.windowPhotos) ? nh.windowPhotos : [],
             snowmanCaption: nh.snowmanCaption || "Người tuyết chúc bạn Giáng sinh an lành!",
             letterGreeting: lt.title || nh.letterGreeting || "Gửi em,",
-            letterBody: lt.text || nh.letterBody || "Chúc em một mùa Giáng sinh thật ấm áp và hạnh phúc!",
+            letterBody: lt.text || nh.letterBody || "Cảm ơn em vì đã luôn ở bên anh trong suốt năm qua.\nNoel năm nay, anh chúc em:\n\n- Luôn mạnh khỏe, ăn ngon ngủ đủ\n- Gặp thật nhiều niềm vui và may mắn\n- Mọi dự định đều suôn sẻ, thuận lợi\n- Ít lo nghĩ, lúc nào cũng cười thật tươi\n\nChúc em một mùa Giáng sinh thật ấm áp và hạnh phúc!",
             letterSignature: lt.caption || nh.letterSignature || "Yêu em nhiều ❤️",
             cinemaVideo: nh.cinemaVideo || "",
             cinemaSampleId: nh.cinemaVideo ? "" : "ngu-ngon-v1",
