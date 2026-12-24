@@ -939,10 +939,6 @@ function createNoelEditDraft(e, s, h, a, r, w) {
               "./tree/09.jpg",
               "./tree/10.jpg",
               "./tree/11.jpg",
-              "./tree/12.jpg",
-              "./tree/13.jpg",
-              "./tree/14.jpg",
-              "./tree/15.jpg",
             ],
       globePhoto: nh.globePhoto || "./globe-photo.jpg",
       globeChibi: nh.globeChibi || "./globe-chibi.jpg",
@@ -950,7 +946,22 @@ function createNoelEditDraft(e, s, h, a, r, w) {
         Array.isArray(cfg.morphTexts) && cfg.morphTexts.length
           ? cfg.morphTexts
           : ["Giáng sinh an lành ❄️", "Mùa đông ấm áp bên nhau ❤️"],
-      windowPhotos: Array.isArray(nh.windowPhotos) ? nh.windowPhotos : [],
+      windowPhotos:
+        Array.isArray(nh.windowPhotos) && nh.windowPhotos.length
+          ? nh.windowPhotos
+          : [
+              "./tree/01.jpg",
+              "./tree/02.jpg",
+              "./tree/03.jpg",
+              "./tree/04.jpg",
+              "./tree/05.jpg",
+              "./tree/06.jpg",
+              "./tree/07.jpg",
+              "./tree/08.jpg",
+              "./tree/09.jpg",
+              "./tree/10.jpg",
+              "./tree/11.jpg",
+            ],
       snowmanCaption:
         nh.snowmanCaption || "Người tuyết chúc bạn Giáng sinh an lành!",
       letterGreeting: lt.title || nh.letterGreeting || "Gửi em,",
@@ -1113,56 +1124,86 @@ function createNoelEditDraft(e, s, h, a, r, w) {
       if (val.url) return val.url;
       if (val instanceof Blob) {
         try {
-            await y
+          await y;
         } finally {
-            y = null
+          y = null;
         }
-    }
-    const kyniemId = e.get("id");
-    const isKyniemPreview = e.get("preview") === "1";
-    const k = s ? window.loadPublishedNoel(e) : null;
-    k ?.catch(() => {});
+      }
+      const kyniemId = e.get("id");
+      const isKyniemPreview = e.get("preview") === "1";
+      const k = s ? window.loadPublishedNoel(e) : null;
+      k?.catch(() => {});
 
-    function mapKyniemRecord(raw) {
-        const cfg = (raw && raw.config) ? raw.config : (raw || {});
+      function mapKyniemRecord(raw) {
+        const cfg = raw && raw.config ? raw.config : raw || {};
         const nh = cfg.noelHouse || {};
         const lt = cfg.letter || {};
         return noelViewFromConfig({
-            bgMusic: cfg.bgMusic || (raw && raw.music) || w,
-            character: nh.character || "deer",
-            outsideTitle: nh.outsideTitle || cfg.appTitle || "Ngôi nhà Noel",
-            insideTitle: nh.insideTitle || "Chào mừng đến góc nhỏ mùa đông",
-            wallLines: Array.isArray(nh.wallLines) && nh.wallLines.length ? nh.wallLines : [nh.wallLine1 || "Nguyễn Trí Toán", nh.wallLine2 || "Hà Thị Yên"],
-            treePhotos: Array.isArray(cfg.sphereImages) && cfg.sphereImages.length ? cfg.sphereImages : [
-                "./tree/01.jpg",
-                "./tree/02.jpg",
-                "./tree/03.jpg",
-                "./tree/04.jpg",
-                "./tree/05.jpg",
-                "./tree/06.jpg",
-                "./tree/07.jpg",
-                "./tree/08.jpg",
-                "./tree/09.jpg",
-                "./tree/10.jpg",
-                "./tree/11.jpg",
-                "./tree/12.jpg",
-                "./tree/13.jpg",
-                "./tree/14.jpg",
-                "./tree/15.jpg"
-            ],
-            globePhoto: nh.globePhoto || "./globe-photo.jpg",
-            globeChibi: nh.globeChibi || "./globe-chibi.jpg",
-            windowWishes: Array.isArray(cfg.morphTexts) && cfg.morphTexts.length ? cfg.morphTexts : ["Giáng sinh an lành ❄️", "Mùa đông ấm áp bên nhau ❤️"],
-            windowPhotos: Array.isArray(nh.windowPhotos) ? nh.windowPhotos : [],
-            snowmanCaption: nh.snowmanCaption || "Người tuyết chúc bạn Giáng sinh an lành!",
-            letterGreeting: lt.title || nh.letterGreeting || "Gửi em,",
-            letterBody: lt.text || nh.letterBody || "Cảm ơn em vì đã luôn ở bên anh.\nNoel năm nay, anh chúc em:\n\n- Luôn mạnh khỏe, ăn ngon ngủ đủ\n- Gặp thật nhiều niềm vui và may mắn\n- Mọi dự định đều suôn sẻ, thuận lợi\n- Ít lo nghĩ, lúc nào cũng cười thật tươi\n\nChúc em một mùa Giáng sinh thật ấm áp và hạnh phúc!",
-            letterSignature: lt.caption || nh.letterSignature || "Yêu em nhiều ❤️",
-            cinemaVideo: nh.cinemaVideo || "",
-            cinemaSampleId: nh.cinemaVideo ? "" : "ngu-ngon-v1",
-            voiceAudio: nh.voiceAudio || "",
-            voiceSampleId: nh.voiceAudio ? "" : "em-nho-anh-qua-v1",
-            hiddenSections: Array.isArray(nh.hiddenSections) ? nh.hiddenSections : []
+          bgMusic: cfg.bgMusic || (raw && raw.music) || w,
+          character: nh.character || "deer",
+          outsideTitle: nh.outsideTitle || cfg.appTitle || "Ngôi nhà Noel",
+          insideTitle: nh.insideTitle || "Chào mừng đến góc nhỏ mùa đông",
+          wallLines:
+            Array.isArray(nh.wallLines) && nh.wallLines.length
+              ? nh.wallLines
+              : [
+                  nh.wallLine1 || "Nguyễn Trí Toán",
+                  nh.wallLine2 || "Hà Thị Yên",
+                ],
+          treePhotos:
+            Array.isArray(cfg.sphereImages) && cfg.sphereImages.length
+              ? cfg.sphereImages
+              : [
+                  "./tree/01.jpg",
+                  "./tree/02.jpg",
+                  "./tree/03.jpg",
+                  "./tree/04.jpg",
+                  "./tree/05.jpg",
+                  "./tree/06.jpg",
+                  "./tree/07.jpg",
+                  "./tree/08.jpg",
+                  "./tree/09.jpg",
+                  "./tree/10.jpg",
+                  "./tree/11.jpg",
+                ],
+          globePhoto: nh.globePhoto || "./globe-photo.jpg",
+          globeChibi: nh.globeChibi || "./globe-chibi.jpg",
+          windowWishes:
+            Array.isArray(cfg.morphTexts) && cfg.morphTexts.length
+              ? cfg.morphTexts
+              : ["Giáng sinh an lành ❄️", "Mùa đông ấm áp bên nhau ❤️"],
+          windowPhotos:
+            Array.isArray(nh.windowPhotos) && nh.windowPhotos.length
+              ? nh.windowPhotos
+              : [
+                  "./tree/01.jpg",
+                  "./tree/02.jpg",
+                  "./tree/03.jpg",
+                  "./tree/04.jpg",
+                  "./tree/05.jpg",
+                  "./tree/06.jpg",
+                  "./tree/07.jpg",
+                  "./tree/08.jpg",
+                  "./tree/09.jpg",
+                  "./tree/10.jpg",
+                  "./tree/11.jpg",
+                ],
+          snowmanCaption:
+            nh.snowmanCaption || "Người tuyết chúc bạn Giáng sinh an lành!",
+          letterGreeting: lt.title || nh.letterGreeting || "Gửi em,",
+          letterBody:
+            lt.text ||
+            nh.letterBody ||
+            "Cảm ơn em vì đã luôn ở bên anh.\nNoel năm nay, anh chúc em:\n\n- Luôn mạnh khỏe, ăn ngon ngủ đủ\n- Gặp thật nhiều niềm vui và may mắn\n- Mọi dự định đều suôn sẻ, thuận lợi\n- Ít lo nghĩ, lúc nào cũng cười thật tươi\n\nChúc em một mùa Giáng sinh thật ấm áp và hạnh phúc!",
+          letterSignature:
+            lt.caption || nh.letterSignature || "Yêu em nhiều ❤️",
+          cinemaVideo: nh.cinemaVideo || "",
+          cinemaSampleId: nh.cinemaVideo ? "" : "ngu-ngon-v1",
+          voiceAudio: nh.voiceAudio || "",
+          voiceSampleId: nh.voiceAudio ? "" : "em-nho-anh-qua-v1",
+          hiddenSections: Array.isArray(nh.hiddenSections)
+            ? nh.hiddenSections
+            : [],
         });
       }
       return "";
