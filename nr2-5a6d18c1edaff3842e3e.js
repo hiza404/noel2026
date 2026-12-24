@@ -5672,7 +5672,7 @@
 
             function f() {
                 const m = A.open && !s.paused && !s.ended;
-                G(m ? .075 : .35, m ? 700 : 500)
+                G(m ? 0 : .35, m ? 250 : 500)
             }
 
             function n() {
